@@ -45,7 +45,9 @@ export const CONFIG = {
   // re-checks every watchSeconds, reading the small leaderboard entries the
   // game touches at most every heartbeatMinutes. Standards grid words: Strong from strong %,
   // Getting there from gettingThere %, else Needs help (teacher request).
-  teacher: { inactiveDays: 5, readyShare: 0.75, quietMinutes: 8, watchSeconds: 60, heartbeatMinutes: 2, strong: 80, gettingThere: 60, reteachMinAnswers: 5, reteachMinStudents: 3 },
+  // unitGrade (teacher request 2026-12-13): the gradebook CSV's Unit grade is
+  // base + (100 - base) x XP / targetXp, capped at 100.
+  teacher: { inactiveDays: 5, readyShare: 0.75, quietMinutes: 8, watchSeconds: 60, heartbeatMinutes: 2, strong: 80, gettingThere: 60, reteachMinAnswers: 5, reteachMinStudents: 3, unitGrade: { base: 70, targetXp: 1000 } },
   social: { giftHours: 20, giftsPerWindow: 4, giftMin: 5, giftMax: 50, groupMax: 6 },
 
   // Daily Pick and the login streak (docs/UI-REBUILD.md slice 4). A day is the

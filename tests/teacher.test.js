@@ -228,3 +228,11 @@ test("lastSeen takes the newer of the save and the leaderboard heartbeat", () =>
   );
   assert.deepEqual(out.map((r) => r.lastPlayed), [3000, 5000, 42, 7]);
 });
+
+test("unit grade is 70 at 0 XP, scales to the target, and caps at 100", () => {
+  assert.equal(T.unitGrade(0), 70);
+  assert.equal(T.unitGrade(500), 85);
+  assert.equal(T.unitGrade(1000), 100);
+  assert.equal(T.unitGrade(3000), 100);
+  assert.equal(T.unitGrade(500, { base: 60, targetXp: 2000 }), 70);
+});

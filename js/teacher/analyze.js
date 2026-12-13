@@ -8,6 +8,7 @@ import { STANDARD_LABELS } from "../data/practice-questions.js";
 import { STALLS, alleyProgress } from "../data/alley.js";
 import { LESSON_ORDER } from "../data/lessons.js";
 import { QUESTION_TYPES } from "../data/practice-questions.js";
+import { CONFIG } from "../data/config.js";
 
 const ACCOUNT_LABELS = {
   card: "Card",
@@ -226,6 +227,11 @@ export function tuningExport({ className, tuningData, rows, saves }) {
 
 // ---------- CSV export for the gradebook ----------
 
+// Unit grade: base + (100 - base) x XP / targetXp, capped at 100.
+export function unitGrade(xp, { base, targetXp } = CONFIG.teacher.unitGrade) {
+  return Math.round(Math.min(100, base + (100 - base) * Math.min(1, (xp || 0) / targetXp)));
+}
+
 const CSV_COLUMNS = [
   ["Last name", (r) => r.lastName],
   ["First name", (r) => r.firstName],
@@ -237,6 +243,7 @@ const CSV_COLUMNS = [
   ["Practice accuracy %", (r) => r.accuracyAll],
   ...Object.entries(STANDARD_LABELS).map(([std, label]) => [`${label} %`, (r) => r.accuracy[std]]),
   ["XP", (r) => r.xp],
+  ["Unit grade", (r) => unitGrade(r.xp)],
   ["Rank", (r) => r.rank],
   ["Achievements", (r) => r.achievements],
   ["Lantern Alley right", (r) => (r.alleyRight == null ? null : `${r.alleyRight} of ${r.alleyChecked}`)],
